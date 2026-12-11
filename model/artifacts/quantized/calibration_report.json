@@ -1,0 +1,130 @@
+{
+  "stage": "2C.2",
+  "description": "Conv+ReLU activation calibration for INT8 inference",
+  "checkpoint": "tiny_cnn_float.pth",
+  "architecture": "Conv(1->2,3x3)-ReLU-MaxPool(2x2)-Flatten-FC(18->10)",
+  "seed": 42,
+  "dataset": "scikit-learn Digits",
+  "dataset_split": {
+    "method": "80/20 stratified train_test_split",
+    "random_state": 42,
+    "calibration_partition": "training partition only",
+    "test_partition_used_for_calibration": false,
+    "calibration_samples": 1437
+  },
+  "input_quantization": {
+    "preprocessing": "pixel / 16.0",
+    "qmin": 0,
+    "qmax": 127,
+    "zero_point": 0,
+    "scale": 0.007874015748031496,
+    "formula": "round(normalized_input / scale)"
+  },
+  "observed_tensors": {
+    "conv_relu": {
+      "shape": [
+        1437,
+        2,
+        6,
+        6
+      ],
+      "statistics": {
+        "count": 103464,
+        "min": 0.0,
+        "max": 9.743658065795898,
+        "mean": 3.2408871366428498,
+        "std": 2.3284925459710015,
+        "percentile_50": 3.1473968029022217,
+        "percentile_90": 6.429995155334472,
+        "percentile_99": 8.339853544235227,
+        "percentile_99_9": 9.159998172760089,
+        "percentile_99_99": 9.508548158836353,
+        "zero_count": 10484,
+        "zero_fraction": 0.1013299311837934
+      },
+      "per_channel_statistics": {
+        "channel_0": {
+          "count": 51732,
+          "min": 0.0,
+          "max": 9.509395599365234,
+          "mean": 2.8894408834807996,
+          "std": 2.179988436466958,
+          "percentile_50": 2.7244027853012085,
+          "percentile_90": 5.946156311035156,
+          "percentile_99": 7.789613814353949,
+          "percentile_99_9": 8.722535711288483,
+          "percentile_99_99": 9.264162612438092,
+          "zero_count": 6875,
+          "zero_fraction": 0.13289646640377328
+        },
+        "channel_1": {
+          "count": 51732,
+          "min": 0.0,
+          "max": 9.743658065795898,
+          "mean": 3.5923333898049,
+          "std": 2.417514540273149,
+          "percentile_50": 3.6648424863815308,
+          "percentile_90": 6.793063211441041,
+          "percentile_99": 8.629316740036012,
+          "percentile_99_9": 9.284605796814013,
+          "percentile_99_99": 9.552277731037083,
+          "zero_count": 3609,
+          "zero_fraction": 0.06976339596381351
+        }
+      }
+    },
+    "maxpool": {
+      "shape": [
+        1437,
+        2,
+        3,
+        3
+      ],
+      "statistics": {
+        "count": 25866,
+        "min": 0.0,
+        "max": 9.743658065795898,
+        "mean": 4.857861343589175,
+        "std": 2.108605539691895,
+        "percentile_50": 5.078723192214966,
+        "percentile_90": 7.441137790679932,
+        "percentile_99": 8.854395389556885,
+        "percentile_99_9": 9.376549797058127,
+        "percentile_99_99": 9.59165573787686,
+        "zero_count": 381,
+        "zero_fraction": 0.0147297610763164
+      },
+      "note": "MaxPool selects existing Conv+ReLU values and preserves the activation scale."
+    }
+  },
+  "activation_quantization": {
+    "method": "zero_point=0; nonnegative signed-INT8 subset",
+    "granularity": "per-layer shared across both Conv channels",
+    "qmin": 0,
+    "qmax": 127,
+    "zero_point": 0,
+    "selected_scale_method": "observed_max",
+    "observed_max": 9.743658065795898,
+    "selected_scale": 0.07672171705351101,
+    "formula": "q = clip(round(real_value / selected_scale), 0, 127)",
+    "rounding": "round-to-nearest, ties-to-even",
+    "saturation": "clip to [0, 127]",
+    "calibration_saturation_count": 0,
+    "calibration_saturation_fraction": 0.0,
+    "quantized_min": 0,
+    "quantized_max": 127
+  },
+  "reference_scale_candidates": {
+    "p99_scale": 0.06566813814358446,
+    "p99_9_scale": 0.07212596986425267,
+    "p99_99_scale": 0.07487045794359333,
+    "note": "Percentile scales are candidates for comparison. The initial baseline selects observed_max to avoid clipping calibration activations."
+  },
+  "hardware_notes": [
+    "Input scale is 1/127 because normalized input is mapped to [0, 127].",
+    "Conv accumulator real scale is input_scale * conv_weight_scale.",
+    "Conv+ReLU output is requantized to the selected activation scale.",
+    "MaxPool preserves the same activation scale because it selects one of its inputs.",
+    "The fixed-point multiplier and shift are derived in Stage 2C.3."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "stage": "2C.6",
+  "description": "Export quantized INT8 weights and INT32 biases to SystemVerilog .mem files",
+  "total_parameters_exported": 210,
+  "format": "two's complement hexadecimal (1 word per line, $readmemh compatible)",
+  "files": {
+    "conv_weights_int8.mem": {
+      "source_file": "conv_weights_int8.npy",
+      "shape": [
+        2,
+        1,
+        3,
+        3
+      ],
+      "count": 18,
+      "bits": 8,
+      "hex_digits": 2,
+      "mapping": "C-order: output_channel, input_channel, kernel_y, kernel_x",
+      "address_formula": "oc*9 + ky*3 + kx",
+      "min_value": -56,
+      "max_value": 127,
+      "sample_hex_first_3": [
+        "26",
+        "76",
+        "45"
+      ],
+      "round_trip_verified": true
+    },
+    "conv_bias_int32.mem": {
+      "source_file": "conv_bias_int32.npy",
+      "shape": [
+        2
+      ],
+      "count": 2,
+      "bits": 32,
+      "hex_digits": 8,
+      "mapping": "C-order: output_channel",
+      "address_formula": "oc",
+      "min_value": -6097,
+      "max_value": -23,
+      "sample_hex_first_3": [
+        "FFFFE82F",
+        "FFFFFFE9"
+      ],
+      "round_trip_verified": true
+    },
+    "fc_weights_int8.mem": {
+      "source_file": "fc_weights_int8.npy",
+      "shape": [
+        10,
+        18
+      ],
+      "count": 180,
+      "bits": 8,
+      "hex_digits": 2,
+      "mapping": "C-order: class, feature",
+      "address_formula": "class*18 + feature",
+      "min_value": -127,
+      "max_value": 78,
+      "sample_hex_first_3": [
+        "0A",
+        "11",
+        "34"
+      ],
+      "round_trip_verified": true
+    },
+    "fc_bias_int32.mem": {
+      "source_file": "fc_bias_int32.npy",
+      "shape": [
+        10
+      ],
+      "count": 10,
+      "bits": 32,
+      "hex_digits": 8,
+      "mapping": "C-order: class",
+      "address_formula": "class",
+      "min_value": -726,
+      "max_value": 455,
+      "sample_hex_first_3": [
+        "FFFFFF76",
+        "FFFFFD2A",
+        "0000008B"
+      ],
+      "round_trip_verified": true
+    }
+  },
+  "all_round_trip_verified": true
+}

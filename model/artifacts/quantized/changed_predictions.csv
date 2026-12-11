@@ -1,0 +1,4 @@
+sample_index,true_label,fp32_pred,int8_pred,fp32_correct,int8_correct,outcome
+18,9,9,4,1,0,worsened
+64,3,3,9,1,0,worsened
+316,4,1,4,0,1,improved

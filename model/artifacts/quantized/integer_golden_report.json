@@ -1,0 +1,93 @@
+{
+  "stage": "2C.4",
+  "description": "Integer-only Tiny CNN golden reference and hardware test vectors",
+  "integer_inference_only": true,
+  "floating_point_used_in_inference": false,
+  "dataset": "scikit-learn Digits",
+  "split": {
+    "method": "80/20 stratified train_test_split",
+    "random_state": 42,
+    "training_samples": 1437,
+    "test_samples": 360,
+    "test_partition_used_for_calibration": false
+  },
+  "architecture": {
+    "input": [
+      8,
+      8
+    ],
+    "conv": {
+      "filters": 2,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": 1,
+      "padding": 0
+    },
+    "conv_output": [
+      2,
+      6,
+      6
+    ],
+    "relu_output_dtype": "int8",
+    "maxpool": {
+      "kernel": [
+        2,
+        2
+      ],
+      "stride": 2
+    },
+    "pool_output": [
+      2,
+      3,
+      3
+    ],
+    "flatten_features": 18,
+    "flatten_order": "channel-major NCHW: index = channel*9 + y*3 + x",
+    "fc": {
+      "input_features": 18,
+      "output_classes": 10
+    }
+  },
+  "arithmetic": {
+    "input": "signed INT8 values [0,127]",
+    "weights": "signed INT8 values [-127,127]",
+    "product": "signed INT16",
+    "bias": "signed INT32",
+    "accumulator": "signed INT32",
+    "conv_requantization": {
+      "multiplier": 4553684,
+      "right_shift": 31,
+      "real_ratio": 0.0021204744109581965,
+      "represented_ratio": 0.0021204743534326553,
+      "absolute_ratio_error": 5.752554118818032e-11,
+      "relative_ratio_error": 2.712861843128103e-08,
+      "formula": "round_to_nearest_ties_even((relu_accumulator * multiplier) / 2**right_shift)",
+      "intermediate_product_dtype": "signed int64"
+    },
+    "rounding": "exact integer round-to-nearest, ties-to-even",
+    "saturation": "Conv+ReLU quantized activation clipped to [0,127]",
+    "argmax_tie_breaking": "first / lowest class index"
+  },
+  "validation": {
+    "samples_processed": 360,
+    "predictions_written": 360,
+    "golden_vectors_written": 360,
+    "conv_activation_quantized_range": [
+      0,
+      124
+    ],
+    "fc_score_range": [
+      -20624,
+      10671
+    ],
+    "all_outputs_int32": true,
+    "output_accuracy_evaluation_deferred_to_stage_2C.5": true
+  },
+  "outputs": {
+    "predictions": "integer_golden_predictions.csv",
+    "test_vectors": "integer_golden_vectors.csv"
+  },
+  "note": "Correct/incorrect labels are included for traceability, but formal FP32-versus-INT8 accuracy comparison belongs to Stage 2C.5."
+}

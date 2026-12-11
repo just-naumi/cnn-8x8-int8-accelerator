@@ -1,0 +1,77 @@
+{
+  "stage": "2C.3",
+  "checkpoint": "tiny_cnn_float.pth",
+  "architecture": "Conv(1->2,3x3)-ReLU-MaxPool(2x2)-Flatten-FC(18->10)",
+  "parameter_count": 210,
+  "rounding": "round-to-nearest, ties-to-even (NumPy rint)",
+  "weight_quantization": {
+    "method": "symmetric per-layer",
+    "zero_point": 0,
+    "qmin": -127,
+    "qmax": 127,
+    "conv_scale": 0.02066117759764664,
+    "fc_scale": 0.01660686966002457
+  },
+  "input_quantization": {
+    "dtype": "signed int8",
+    "qmin": 0,
+    "qmax": 127,
+    "zero_point": 0,
+    "scale": 0.007874015748031496,
+    "preprocessing": "pixel / 16.0, then round(normalized_pixel / input_scale)"
+  },
+  "conv": {
+    "input_scale": 0.007874015748031496,
+    "weight_scale": 0.02066117759764664,
+    "accumulator_scale": 0.0001626864377767452,
+    "bias_scale": 0.0001626864377767452,
+    "activation_output_scale": 0.07672171705351101,
+    "activation_qmin": 0,
+    "activation_qmax": 127,
+    "bias_dtype": "int32",
+    "accumulator_dtype": "int32",
+    "requantization": {
+      "multiplier": 4553684,
+      "right_shift": 31,
+      "real_ratio": 0.0021204744109581965,
+      "represented_ratio": 0.0021204743534326553,
+      "absolute_ratio_error": 5.752554118818032e-11,
+      "relative_ratio_error": 2.712861843128103e-08,
+      "formula": "round_to_nearest_ties_even((relu_accumulator * multiplier) / 2**right_shift)",
+      "intermediate_product_dtype": "signed int64"
+    },
+    "operation_order": "INT32 MAC + INT32 bias -> ReLU in accumulator domain -> fixed-point requantize -> saturate to [0,127]"
+  },
+  "maxpool": {
+    "input_scale": 0.07672171705351101,
+    "output_scale": 0.07672171705351101,
+    "dtype": "int8",
+    "note": "MaxPool selects one of its inputs; no rescaling is required."
+  },
+  "fc": {
+    "input_scale": 0.07672171705351101,
+    "weight_scale": 0.01660686966002457,
+    "accumulator_scale": 0.0012741075552009417,
+    "bias_scale": 0.0012741075552009417,
+    "bias_dtype": "int32",
+    "accumulator_dtype": "int32",
+    "output_dtype": "int32",
+    "output_scale": 0.0012741075552009417,
+    "note": "A single FC weight scale is shared by all 10 classes, so raw INT32 scores can be compared directly by Argmax."
+  },
+  "formats": {
+    "input": "signed int8, values 0..127",
+    "weights": "signed int8, values -127..127",
+    "product": "signed int16",
+    "bias": "signed int32",
+    "accumulator": "signed int32",
+    "conv_activation": "signed int8, values 0..127",
+    "fc_scores": "signed int32"
+  },
+  "array_files": [
+    "conv_weights_int8.npy",
+    "conv_bias_int32.npy",
+    "fc_weights_int8.npy",
+    "fc_bias_int32.npy"
+  ]
+}

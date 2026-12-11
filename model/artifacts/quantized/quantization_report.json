@@ -1,0 +1,150 @@
+{
+  "stage": "2C.3",
+  "description": "Per-layer symmetric INT8 weights and INT32 bias quantization",
+  "parameter_count": 210,
+  "tensors": {
+    "conv.weight": {
+      "shape": [
+        2,
+        1,
+        3,
+        3
+      ],
+      "count": 18,
+      "source_dtype": "float32",
+      "quantized_dtype": "int8",
+      "qmin": -127,
+      "qmax": 127,
+      "zero_point": 0,
+      "scale": 0.02066117759764664,
+      "source_min": -1.1495866775512695,
+      "source_max": 2.623969554901123,
+      "source_abs_max": 2.623969554901123,
+      "quantized_min": -56,
+      "quantized_max": 127,
+      "max_abs_error": 0.010230860372227646,
+      "mean_abs_error": 0.0047678108492496775,
+      "rmse": 0.005848607468325788
+    },
+    "conv.bias": {
+      "shape": [
+        2
+      ],
+      "count": 2,
+      "source_dtype": "float32",
+      "quantized_dtype": "int32",
+      "scale": 0.0001626864377767452,
+      "quantized_min": -6097,
+      "quantized_max": -23,
+      "max_abs_error": 2.847626238624331e-05,
+      "mean_abs_error": 1.789442104983439e-05,
+      "rmse": 2.0789075755735e-05
+    },
+    "fc.weight": {
+      "shape": [
+        10,
+        18
+      ],
+      "count": 180,
+      "source_dtype": "float32",
+      "quantized_dtype": "int8",
+      "qmin": -127,
+      "qmax": 127,
+      "zero_point": 0,
+      "scale": 0.01660686966002457,
+      "source_min": -2.10907244682312,
+      "source_max": 1.2976901531219482,
+      "source_abs_max": 2.10907244682312,
+      "quantized_min": -127,
+      "quantized_max": 78,
+      "max_abs_error": 0.008290681430673963,
+      "mean_abs_error": 0.003764594753351458,
+      "rmse": 0.004474069865213734
+    },
+    "fc.bias": {
+      "shape": [
+        10
+      ],
+      "count": 10,
+      "source_dtype": "float32",
+      "quantized_dtype": "int32",
+      "scale": 0.0012741075552009417,
+      "quantized_min": -726,
+      "quantized_max": 455,
+      "max_abs_error": 0.0005619427967873403,
+      "mean_abs_error": 0.0003193805516359574,
+      "rmse": 0.00037550333592311063
+    }
+  },
+  "scales": {
+    "input_scale": 0.007874015748031496,
+    "conv_weight_scale": 0.02066117759764664,
+    "conv_accumulator_scale": 0.0001626864377767452,
+    "conv_activation_scale": 0.07672171705351101,
+    "fc_weight_scale": 0.01660686966002457,
+    "fc_accumulator_scale": 0.0012741075552009417
+  },
+  "conv_requantization": {
+    "multiplier": 4553684,
+    "right_shift": 31,
+    "real_ratio": 0.0021204744109581965,
+    "represented_ratio": 0.0021204743534326553,
+    "absolute_ratio_error": 5.752554118818032e-11,
+    "relative_ratio_error": 2.712861843128103e-08,
+    "formula": "round_to_nearest_ties_even((relu_accumulator * multiplier) / 2**right_shift)",
+    "intermediate_product_dtype": "signed int64"
+  },
+  "accumulator_safety": {
+    "max_int8_product_magnitude": 16129,
+    "conv_mac_bound_before_bias": 145161,
+    "conv_max_abs_quantized_bias": 6097,
+    "conv_conservative_accumulator_bound": 151258,
+    "fc_mac_bound_before_bias": 290322,
+    "fc_max_abs_quantized_bias": 726,
+    "fc_conservative_accumulator_bound": 291048,
+    "signed_int32_max": 2147483647,
+    "conv_int32_safe": true,
+    "fc_int32_safe": true
+  },
+  "exported_arrays": {
+    "conv_weights_int8.npy": {
+      "shape": [
+        2,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "count": 18
+    },
+    "conv_bias_int32.npy": {
+      "shape": [
+        2
+      ],
+      "dtype": "int32",
+      "count": 2
+    },
+    "fc_weights_int8.npy": {
+      "shape": [
+        10,
+        18
+      ],
+      "dtype": "int8",
+      "count": 180
+    },
+    "fc_bias_int32.npy": {
+      "shape": [
+        10
+      ],
+      "dtype": "int32",
+      "count": 10
+    }
+  },
+  "notes": [
+    "This stage quantizes parameters; it does not yet claim INT8 inference accuracy.",
+    "Integer inference and FP32-vs-INT8 evaluation are Stages 2C.4 and 2C.5.",
+    "Conv requantization multiplies a nonnegative post-ReLU accumulator by an INT32 multiplier using an INT64 intermediate.",
+    "The Integer Golden Model and RTL must implement the recorded ties-to-even right-shift rule identically.",
+    "Hexadecimal .mem export is reserved for Stage 2C.6."
+  ]
+}

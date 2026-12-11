@@ -583,6 +583,8 @@ module tb_cnn_top;
             $display(" GOLDEN MODEL COMPARISON: PASS");
             $display("========================================");
 
+            $finish;
+
         end
 
         else begin
@@ -592,9 +594,9 @@ module tb_cnn_top;
             $display(" FULL CNN END-TO-END REGRESSION: FAIL");
             $display("========================================");
 
-        end
+            $fatal(1, "FULL CNN REGRESSION FAILED");
 
-        $finish;
+        end
 
     end
 

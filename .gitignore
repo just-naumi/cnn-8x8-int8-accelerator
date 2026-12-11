@@ -1,0 +1,17 @@
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Simulation outputs & waveforms
+*.vvp
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

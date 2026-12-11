@@ -1,88 +1,95 @@
 {
   "stage": "2C.6",
   "description": "Export quantized INT8 weights and INT32 biases to SystemVerilog .mem files",
+  "format": "two's complement uppercase hexadecimal for $readmemh",
   "total_parameters_exported": 210,
-  "format": "two's complement hexadecimal (1 word per line, $readmemh compatible)",
-  "files": {
-    "conv_weights_int8.mem": {
-      "source_file": "conv_weights_int8.npy",
+  "all_round_trip_passed": true,
+  "files": [
+    {
+      "input_file": "conv_weights_int8.npy",
+      "output_file": "conv_weights_int8.mem",
       "shape": [
         2,
         1,
         3,
         3
       ],
-      "count": 18,
-      "bits": 8,
+      "word_count": 18,
+      "bit_width": 8,
       "hex_digits": 2,
       "mapping": "C-order: output_channel, input_channel, kernel_y, kernel_x",
       "address_formula": "oc*9 + ky*3 + kx",
-      "min_value": -56,
-      "max_value": 127,
-      "sample_hex_first_3": [
+      "min_decimal": -56,
+      "max_decimal": 127,
+      "sample_first_4_hex": [
         "26",
         "76",
-        "45"
+        "45",
+        "61"
       ],
-      "round_trip_verified": true
+      "round_trip_pass": true
     },
-    "conv_bias_int32.mem": {
-      "source_file": "conv_bias_int32.npy",
+    {
+      "input_file": "conv_bias_int32.npy",
+      "output_file": "conv_bias_int32.mem",
       "shape": [
         2
       ],
-      "count": 2,
-      "bits": 32,
+      "word_count": 2,
+      "bit_width": 32,
       "hex_digits": 8,
       "mapping": "C-order: output_channel",
       "address_formula": "oc",
-      "min_value": -6097,
-      "max_value": -23,
-      "sample_hex_first_3": [
+      "min_decimal": -6097,
+      "max_decimal": -23,
+      "sample_first_4_hex": [
         "FFFFE82F",
         "FFFFFFE9"
       ],
-      "round_trip_verified": true
+      "round_trip_pass": true
     },
-    "fc_weights_int8.mem": {
-      "source_file": "fc_weights_int8.npy",
+    {
+      "input_file": "fc_weights_int8.npy",
+      "output_file": "fc_weights_int8.mem",
       "shape": [
         10,
         18
       ],
-      "count": 180,
-      "bits": 8,
+      "word_count": 180,
+      "bit_width": 8,
       "hex_digits": 2,
       "mapping": "C-order: class, feature",
       "address_formula": "class*18 + feature",
-      "min_value": -127,
-      "max_value": 78,
-      "sample_hex_first_3": [
+      "min_decimal": -127,
+      "max_decimal": 78,
+      "sample_first_4_hex": [
         "0A",
         "11",
-        "34"
+        "34",
+        "16"
       ],
-      "round_trip_verified": true
+      "round_trip_pass": true
     },
-    "fc_bias_int32.mem": {
-      "source_file": "fc_bias_int32.npy",
+    {
+      "input_file": "fc_bias_int32.npy",
+      "output_file": "fc_bias_int32.mem",
       "shape": [
         10
       ],
-      "count": 10,
-      "bits": 32,
+      "word_count": 10,
+      "bit_width": 32,
       "hex_digits": 8,
       "mapping": "C-order: class",
       "address_formula": "class",
-      "min_value": -726,
-      "max_value": 455,
-      "sample_hex_first_3": [
+      "min_decimal": -726,
+      "max_decimal": 455,
+      "sample_first_4_hex": [
         "FFFFFF76",
         "FFFFFD2A",
-        "0000008B"
+        "0000008B",
+        "000001C7"
       ],
-      "round_trip_verified": true
+      "round_trip_pass": true
     }
-  },
-  "all_round_trip_verified": true
+  ]
 }
